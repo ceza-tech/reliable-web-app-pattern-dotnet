@@ -73,6 +73,18 @@ module applicationInsights '../core/monitor/application-insights.bicep' = {
     kind: 'web'
   }
 }
+module logAnalytics '../core/monitor/log-analytics-workspace.bicep' = {
+  name: 'workload-log-analytics'
+  scope: resourceGroup
+  params: {
+    name: resourceNames.logAnalyticsWorkspace
+    location: deploymentSettings.location
+    tags: moduleTags
+
+    // Settings
+    sku: 'PerGB2018'
+  }
+}
 
 // ========================================================================
 // OUTPUTS
